@@ -1,0 +1,60 @@
+# jeevaaprocess.in
+
+The WooCommerce shop for **Jeevaa Process**, Hosur (printing, signage and branding since 1975).
+It is hosted on Hostinger: WordPress + WooCommerce, PHP 8.3.
+
+## What's in this repo
+
+| Path | What it is |
+| --- | --- |
+| `wp-content/themes/jeevaa/` | Custom classic theme (home page, shop, cart, checkout, tracking, footer). This is what runs on the live site. |
+| `setup/setup.php` | One-time store settings: INR, India shipping zone (₹99 flat, free over ₹500, store pickup), Cash on Delivery, pages. |
+| `setup/import.php` + `products-import.json` | One-time import of the 193 products, with sizes, prices and photos. Safe to rerun: products are matched on `_jp_source_id`. |
+| `setup/pages.php` | Policy pages: shipping, returns and refunds, cancellation, terms, privacy, contact. |
+| `setup/track-page.php` | Creates the Track your order page and renames store pickup. |
+| `static-site/` | The original static design (reference only, not deployed). |
+
+Run the setup scripts with WP-CLI from the site root, for example `wp eval-file setup/setup.php`.
+
+## Deploying
+
+The live theme lives at `domains/jeevaaprocess.in/public_html/wp-content/themes/jeevaa` on the hosting account.
+Changes are made in this repo first, then copied to that folder on the server. After each deploy, run `wp cache flush`.
+Bump `JP_VER` in `functions.php` and `Version` in `style.css` when CSS or JS changes, so browsers fetch the new files.
+
+## Business rules in the theme (`functions.php`)
+
+- Minimum order ₹499 (`JP_MIN_ORDER`).
+- When free shipping applies, the paid flat rate is hidden.
+- Phone number is required at checkout.
+- Checkout has a "Preferred courier" choice (`jp_couriers()`).
+- Trust points appear under cart totals and the payment box.
+
+## Order tracking (ERP integration)
+
+The customer sees the status and tracking in three places: **My account**, the **Track your order** page
+(`/track-order/`, where they enter the order number plus the phone number or email used at checkout), and the order emails.
+
+The ERP updates orders through the WooCommerce REST API (`PUT /wp-json/wc/v3/orders/<id>`):
+
+```json
+{
+  "status": "completed",
+  "meta_data": [
+    { "key": "jp_courier",      "value": "DTDC" },
+    { "key": "jp_tracking_no",  "value": "D12345678" },
+    { "key": "jp_tracking_url", "value": "https://..." }
+  ]
+}
+```
+
+`jp_courier_pref` holds the courier the customer chose at checkout (read-only for the ERP).
+Create API keys in WP Admin, under WooCommerce → Settings → Advanced → REST API. Never commit them.
+
+## Payments
+
+- Cash on Delivery is on.
+- UPI QR (plugin `upi-qr-code-payment-for-woocommerce`, gateway `wc-upi`) is set up but switched off until the shop's UPI ID is entered in WooCommerce → Settings → Payments.
+
+---
+Designed and developed by [Webapp Studio](https://www.webappstudio.in).
