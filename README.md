@@ -55,6 +55,16 @@ The ERP updates orders through the WooCommerce REST API (`PUT /wp-json/wc/v3/ord
 `jp_courier_pref` holds the courier the customer chose at checkout (read-only for the ERP).
 Create API keys in WP Admin, under WooCommerce → Settings → Advanced → REST API. Never commit them.
 
+## ERP "Online store" section
+
+The ERP (erp.jeevaaprocess.in) runs the shop through the WooCommerce REST API (`/wp-json/wc/v3`): new-catalogue review
+and publishing, products, stock, visibility, categories, orders with courier tracking, order notes, coupons, customers,
+payment methods (UPI ID) and shipping charges. It signs in with a WooCommerce API key (Read/Write) that is entered in the
+ERP once per computer and kept only in that browser.
+
+`inc/erp-api.php` adds `POST /wp-json/wc-jeevaa/v1/media` (multipart `file`), which saves a product photo to the media
+library for the ERP. The `wc-` namespace makes WooCommerce's API key authentication apply to it.
+
 ## Payments
 
 - Cash on Delivery is on.

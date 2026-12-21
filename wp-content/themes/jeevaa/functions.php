@@ -4,9 +4,11 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'JP_VER', '1.0.8' );
+define( 'JP_VER', '1.0.9' );
 define( 'JP_WA', '917010850889' );
 define( 'JP_MIN_ORDER', 499 );
+
+require_once __DIR__ . '/inc/erp-api.php';
 
 add_action( 'after_setup_theme', function () {
 	add_theme_support( 'title-tag' );
