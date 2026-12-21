@@ -14,6 +14,10 @@ require_once ABSPATH . 'wp-admin/includes/media.php';
 require_once ABSPATH . 'wp-admin/includes/file.php';
 require_once ABSPATH . 'wp-admin/includes/image.php';
 
+// The importer only creates categories for a user who may manage them.
+$admins = get_users( array( 'role' => 'administrator', 'number' => 1, 'fields' => 'ID' ) );
+wp_set_current_user( (int) $admins[0] );
+
 $file = __DIR__ . '/products-jp.csv';
 $map  = array(
 	'Type' => 'type', 'SKU' => 'sku', 'Name' => 'name', 'Published' => 'published',
