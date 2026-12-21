@@ -65,7 +65,7 @@ Designed and developed by [Webapp Studio](https://www.webappstudio.in).
 
 ## New catalogue (setup/new-catalogue)
 
-A supplier catalogue converted into Jeevaa's own catalogue and imported as **private** products under
+A supplier catalogue converted into Jeevaa's own catalogue and imported as hidden (draft) products under
 the category "New catalogue", for review before publishing. The original 193 products are untouched.
 
 1. `python3 -I setup/new-catalogue/build.py` turns `products.csv` into `products-jp.csv`:
