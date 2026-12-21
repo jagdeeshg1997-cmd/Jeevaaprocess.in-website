@@ -62,3 +62,19 @@ Create API keys in WP Admin, under WooCommerce → Settings → Advanced → RES
 
 ---
 Designed and developed by [Webapp Studio](https://www.webappstudio.in).
+
+## New catalogue (setup/new-catalogue)
+
+A supplier catalogue converted into Jeevaa's own catalogue and imported as **private** products under
+the category "New catalogue", for review before publishing. The original 193 products are untouched.
+
+1. `python3 -I setup/new-catalogue/build.py` turns `products.csv` into `products-jp.csv`:
+   Jeevaa SKUs (`JP-<CAT>-<nnn>`, variations `-<nn>`), Jeevaa model codes instead of the supplier's
+   model names, original descriptions, typo fixes. `sku-map.csv` lists old SKU → new SKU and names.
+   The "Creator Platform" category (other people's artwork) is left out.
+2. `wp eval-file ~/jp-repo/setup/new-catalogue/import.php` imports products (no images).
+3. `wp eval-file ~/jp-repo/setup/new-catalogue/images.php` adds the photos; resumable, skips bad URLs.
+4. After review: `publish.php` (all) or `publish.php "Pens"` (one subcategory).
+5. To undo everything: `remove.php`.
+
+Note: the photos still come from the supplier. Replace them with Jeevaa's own photos over time.

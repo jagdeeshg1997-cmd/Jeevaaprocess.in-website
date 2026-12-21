@@ -22,6 +22,11 @@ foreach ( $ids as $id ) {
 	$p->delete( true );
 	$np++;
 }
+// Any image from the batch that is left over (for example from an interrupted run).
+foreach ( get_posts( array( 'post_type' => 'attachment', 'post_status' => 'any', 'numberposts' => -1, 'fields' => 'ids', 'meta_key' => '_jp_batch', 'meta_value' => 'new-catalogue' ) ) as $a ) {
+	wp_delete_attachment( $a, true );
+	$na++;
+}
 $root = term_exists( 'New catalogue', 'product_cat', 0 );
 if ( $root ) {
 	$t = get_term_children( (int) $root['term_id'], 'product_cat' );
