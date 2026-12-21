@@ -18,8 +18,12 @@ Run the setup scripts with WP-CLI from the site root, for example `wp eval-file 
 
 ## Deploying
 
-The live theme lives at `domains/jeevaaprocess.in/public_html/wp-content/themes/jeevaa` on the hosting account.
-Changes are made in this repo first, then copied to that folder on the server. After each deploy, run `wp cache flush`.
+The live theme is deployed from `main`. The server has a clone at `~/jp-repo`, which pulls over SSH with a read-only deploy key.
+
+1. Commit and push to `main`.
+2. On the hosting account, run `~/deploy-jeevaa.sh`. It pulls `main`, mirrors `wp-content/themes/jeevaa/` into
+   `domains/jeevaaprocess.in/public_html/wp-content/themes/jeevaa/` with `rsync --delete`, and flushes the WordPress cache.
+
 Bump `JP_VER` in `functions.php` and `Version` in `style.css` when CSS or JS changes, so browsers fetch the new files.
 
 ## Business rules in the theme (`functions.php`)
